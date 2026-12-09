@@ -1,7 +1,7 @@
 
 import { motion, useReducedMotion } from "motion/react";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
-import profileImage from "../images/profile.webp";
+import profileImage from "../images/Profile.webp";
 
 const textVariants = {
   hidden: {
