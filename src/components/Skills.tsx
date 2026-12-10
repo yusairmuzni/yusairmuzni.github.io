@@ -16,6 +16,8 @@ const skillGroups = [
       "Python",
       "Java",
       "JavaScript",
+      "TypeScript",
+      "React",
       "HTML",
       "CSS",
       "Object-Oriented Programming",
@@ -26,6 +28,7 @@ const skillGroups = [
     title: "Database & Backend Technologies",
     skills: [
       "Database Management",
+      "MySQL",
       "PostgreSQL",
       "Supabase",
     ],
