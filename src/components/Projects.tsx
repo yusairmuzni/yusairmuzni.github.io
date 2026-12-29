@@ -5,6 +5,7 @@ import {
   ExternalLink,
   FolderCode,
   Lightbulb,
+  GitBranch,
 } from "lucide-react";
 
 const projects = [
@@ -41,6 +42,30 @@ const projects = [
   },
   {
     number: "03",
+    category: "UNIVERSITY ASSESSMENT · COMPUTER SCIENCE",
+    status: "Academic DSA Project",
+    title: "Postal Service Management System",
+    description:
+  "A Java-based academic project exploring Data Structures and Algorithms through a real-world postal management scenario.",
+
+highlights: [
+  "Linked List, Stack & Queue",
+  "BST, AVL Tree & Hash Table",
+  "Graphs, BFS, DFS & Sorting",
+],
+    technologies: [
+      "Java",
+      "Data Structures",
+      "Algorithms",
+      "OOP",
+      "BFS / DFS",
+    ],
+    link: "https://github.com/yusairmuzni/Postal-Service-managment-System",
+    linkLabel: "View Source Code",
+    isFeatured: true,
+  },
+  {
+    number: "04",
     category: "PERSONAL · WEB DEVELOPMENT",
     title: "Personal Portfolio",
     description:
@@ -56,7 +81,7 @@ const projects = [
     linkLabel: "",
   },
   {
-    number: "04",
+    number: "05",
     category: "LET'S COLLABORATE",
     title: "Have a Project in Mind?",
     description:
@@ -100,6 +125,8 @@ export default function Projects() {
             <motion.article
               className={`project-card ${
                 project.isCollaboration ? "project-cta-card" : ""
+              } ${
+                project.isFeatured ? "project-featured-card" : ""
               }`}
               key={project.number}
               initial={{ opacity: 0, y: 25 }}
@@ -110,19 +137,21 @@ export default function Projects() {
                 delay: index * 0.12,
               }}
               whileHover={{
-  y: -8,
-  scale: 1.015,
-  transition: {
-    type: "spring",
-    stiffness: 250,
-    damping: 18,
-  },
-}}
+                y: -8,
+                scale: 1.015,
+                transition: {
+                  type: "spring",
+                  stiffness: 250,
+                  damping: 18,
+                },
+              }}
             >
               <div className="project-top">
                 <div className="project-icon">
                   {project.isCollaboration ? (
                     <Lightbulb size={25} />
+                  ) : project.isFeatured ? (
+                    <GitBranch size={25} />
                   ) : (
                     <FolderCode size={25} />
                   )}
@@ -148,7 +177,13 @@ export default function Projects() {
               <p className="project-description">
                 {project.description}
               </p>
-
+{project.highlights && (
+  <div className="project-highlights">
+    {project.highlights.map((highlight) => (
+      <span key={highlight}>{highlight}</span>
+    ))}
+  </div>
+)}
               <div className="project-technologies">
                 {project.technologies.map((technology) => (
                   <span key={technology}>

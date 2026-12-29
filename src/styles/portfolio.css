@@ -602,7 +602,11 @@ button {
   }
 }
 
-/* SKILLS SECTION */
+
+/* =================================
+   SKILLS SECTION - PREMIUM ANIMATION
+================================= */
+
 .skills-section {
   background: #0d162b;
 }
@@ -614,16 +618,33 @@ button {
 }
 
 .skill-card {
+  position: relative;
+  overflow: hidden;
   padding: 30px;
   background: #101b35;
   border: 1px solid rgba(255, 255, 255, 0.07);
   border-radius: 16px;
-  transition: transform 0.3s ease, border-color 0.3s ease;
+
+  transition:
+    border-color 0.35s ease,
+    box-shadow 0.35s ease,
+    background 0.35s ease;
 }
 
 .skill-card:hover {
-  transform: translateY(-5px);
-  border-color: #1265e8;
+  border-color: rgba(58, 139, 255, 0.55);
+
+  background:
+    radial-gradient(
+      circle at 100% 0%,
+      rgba(18, 101, 232, 0.13),
+      transparent 55%
+    ),
+    #101b35;
+
+  box-shadow:
+    0 12px 35px rgba(0, 0, 0, 0.2),
+    0 0 22px rgba(18, 101, 232, 0.09);
 }
 
 .skill-card-heading {
@@ -636,7 +657,27 @@ button {
 .skill-card-heading h3 {
   font-family: "Space Grotesk", sans-serif;
   font-size: 1.12rem;
+  transition: color 0.3s ease;
 }
+
+.skill-card:hover .skill-card-heading h3 {
+  color: #80b9ff;
+}
+
+.skill-card .highlight-icon {
+  transition:
+    color 0.3s ease,
+    background 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.skill-card:hover .highlight-icon {
+  color: #80b9ff;
+  background: rgba(18, 101, 232, 0.18);
+  box-shadow: 0 0 18px rgba(18, 101, 232, 0.2);
+}
+
+/* TECHNOLOGY TAGS */
 
 .skill-tags {
   display: flex;
@@ -645,19 +686,65 @@ button {
 }
 
 .skill-tag {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+
   padding: 9px 13px;
+
   color: #c5d2e6;
   background: rgba(18, 101, 232, 0.1);
+
   border: 1px solid rgba(58, 139, 255, 0.18);
   border-radius: 8px;
+
   font-size: 0.85rem;
-  transition: color 0.2s ease, background 0.2s ease;
+  cursor: default;
+
+  transition:
+    color 0.3s ease,
+    background 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+/* Subtle light sweep */
+
+.skill-tag::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 70%;
+  height: 100%;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.13),
+    transparent
+  );
+
+  transform: skewX(-20deg);
+  transition: left 0.55s ease;
+}
+
+.skill-tag:hover::before {
+  left: 150%;
 }
 
 .skill-tag:hover {
   color: #ffffff;
-  background: rgba(18, 101, 232, 0.25);
+  background: rgba(18, 101, 232, 0.23);
+  border-color: rgba(88, 160, 255, 0.6);
+
+  box-shadow:
+    0 4px 15px rgba(18, 101, 232, 0.17),
+    0 0 10px rgba(18, 101, 232, 0.08);
 }
+
+/* MOBILE RESPONSIVENESS */
 
 @media (max-width: 768px) {
   .skills-grid {
@@ -666,6 +753,27 @@ button {
 
   .skill-card {
     padding: 23px;
+  }
+
+  .skill-tags {
+    gap: 8px;
+  }
+
+  .skill-tag {
+    padding: 8px 11px;
+    font-size: 0.82rem;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .skill-card,
+  .skill-tag,
+  .skill-tag::before,
+  .skill-card-heading h3,
+  .skill-card .highlight-icon {
+    transition: none !important;
   }
 }
 
@@ -1528,4 +1636,347 @@ button {
 
 .footer-socials svg {
   display: block;
+}
+.project-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 24px;
+}
+
+.project-highlights span {
+  padding: 7px 11px;
+  border: 1px solid rgba(88, 160, 255, 0.2);
+  border-radius: 8px;
+  background: rgba(18, 101, 232, 0.09);
+  color: #c5d2e6;
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+.project-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 16px;
+}
+
+.project-highlights span {
+  padding: 5px 9px;
+  border: 1px solid rgba(88, 160, 255, 0.2);
+  border-radius: 6px;
+  background: rgba(18, 101, 232, 0.08);
+  color: #c5d2e6;
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+.project-description {
+  font-size: 0.88rem;
+  line-height: 1.6;
+  margin-bottom: 14px;
+}
+.project-card {
+  padding: 24px;
+}
+
+.project-featured-card {
+  padding: 24px;
+}
+
+/* =================================
+   TECHNOLOGY INFINITE MARQUEE
+================================= */
+
+.technology-marquee-section {
+  margin-top: 75px;
+  overflow: hidden;
+  position: relative;
+}
+
+.technology-marquee-heading {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.technology-marquee-heading > span {
+  color: #80b9ff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.technology-marquee-heading p {
+  color: #9caec8;
+  font-size: 0.9rem;
+  margin-top: 9px;
+}
+
+.technology-marquee {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  padding: 9px 0;
+  margin-bottom: 13px;
+
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 8%,
+    black 92%,
+    transparent
+  );
+}
+
+.technology-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: technology-scroll 38s linear infinite;
+  will-change: transform;
+}
+
+.technology-marquee-track.reverse {
+  animation-direction: reverse;
+  animation-duration: 45s;
+}
+
+.technology-marquee:hover .technology-marquee-track {
+  animation-play-state: paused;
+}
+
+.technology-marquee-group {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 16px;
+  padding-right: 16px;
+}
+
+.technology-marquee-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  min-width: 155px;
+  padding: 15px 19px;
+
+  background: rgba(16, 27, 53, 0.85);
+  border: 1px solid rgba(88, 160, 255, 0.13);
+  border-radius: 12px;
+
+  color: #d6e2f3;
+  font-size: 0.88rem;
+  font-weight: 500;
+
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.technology-marquee-item svg {
+  width: 23px;
+  height: 23px;
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
+}
+
+.technology-marquee-item:hover {
+  background: rgba(18, 101, 232, 0.16);
+  border-color: rgba(88, 160, 255, 0.55);
+  transform: translateY(-4px);
+
+  box-shadow: 0 7px 20px rgba(18, 101, 232, 0.13);
+}
+
+.technology-marquee-item:hover svg {
+  transform: scale(1.18);
+}
+
+@keyframes technology-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 768px) {
+  .technology-marquee-section {
+    margin-top: 50px;
+  }
+
+  .technology-marquee-item {
+    min-width: 135px;
+    padding: 12px 15px;
+    font-size: 0.82rem;
+  }
+
+  .technology-marquee-item svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .technology-marquee-track {
+    animation: none;
+  }
+
+  .technology-marquee {
+    overflow-x: auto;
+    mask-image: none;
+  }
+}
+
+/* =================================
+   TECHNOLOGY INFINITE MARQUEE
+================================= */
+
+.technology-marquee-section {
+  margin-top: 75px;
+  overflow: hidden;
+  position: relative;
+}
+
+.technology-marquee-heading {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.technology-marquee-heading > span {
+  color: #80b9ff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.technology-marquee-heading p {
+  color: #9caec8;
+  font-size: 0.9rem;
+  margin-top: 9px;
+}
+
+.technology-marquee {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  padding: 9px 0;
+  margin-bottom: 13px;
+
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 8%,
+    black 92%,
+    transparent
+  );
+}
+
+.technology-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: technology-scroll 38s linear infinite;
+  will-change: transform;
+}
+
+.technology-marquee-track.reverse {
+  animation-direction: reverse;
+  animation-duration: 45s;
+}
+
+.technology-marquee:hover .technology-marquee-track {
+  animation-play-state: paused;
+}
+
+.technology-marquee-group {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 16px;
+  padding-right: 16px;
+}
+
+.technology-marquee-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  min-width: 155px;
+  padding: 15px 19px;
+
+  background: rgba(16, 27, 53, 0.85);
+  border: 1px solid rgba(88, 160, 255, 0.13);
+  border-radius: 12px;
+
+  color: #d6e2f3;
+  font-size: 0.88rem;
+  font-weight: 500;
+
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.technology-marquee-item svg {
+  width: 23px;
+  height: 23px;
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
+}
+
+.technology-marquee-item:hover {
+  background: rgba(18, 101, 232, 0.16);
+  border-color: rgba(88, 160, 255, 0.55);
+  transform: translateY(-4px);
+
+  box-shadow: 0 7px 20px rgba(18, 101, 232, 0.13);
+}
+
+.technology-marquee-item:hover svg {
+  transform: scale(1.18);
+}
+
+@keyframes technology-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 768px) {
+  .technology-marquee-section {
+    margin-top: 50px;
+  }
+
+  .technology-marquee-item {
+    min-width: 135px;
+    padding: 12px 15px;
+    font-size: 0.82rem;
+  }
+
+  .technology-marquee-item svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .technology-marquee-track {
+    animation: none;
+  }
+
+  .technology-marquee {
+    overflow-x: auto;
+    mask-image: none;
+  }
 }
